@@ -20,7 +20,7 @@ claude plugin marketplace add johnpapa/winteriscoming-claude
 claude plugin install winter-is-coming@winteriscoming-claude
 ```
 
-New sessions in the Code tab start with the theme. To go back to the app's own colors:
+New sessions in the Code tab start with the theme, after your first message. To go back to the app's own colors:
 
 ```bash
 claude plugin disable winter-is-coming@winteriscoming-claude
@@ -36,13 +36,13 @@ The page, sidebar, panels, menus, text, links, buttons, badges and changed lines
 
 ## With Peacock for Claude
 
-Use it alone or with [Peacock for Claude](https://github.com/johnpapa/peacock-claude). Peacock's choices win, and everything else is Winter. Links in a Peacock color may be a little lighter or darker than the color you chose, so you can read them.
+Use it alone or with [Peacock for Claude](https://github.com/johnpapa/peacock-claude). Peacock's choices win, and everything else is Winter. Links in a Peacock color may be a little lighter or darker than the color you chose, so you can read them. With a pet or backdrop from Peacock for Claude on, headings take the main text color, because the app drops a heading's color over a scene.
 
 After you turn either one on or off, start a new session.
 
 ## Change it
 
-The colors are in `hooks/look.ts`. Before you push, run both:
+The colors are in `hooks/look.ts`. Before you push, run both. Every pull request runs them too.
 
 ```bash
 claude plugin validate . --strict

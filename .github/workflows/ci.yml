@@ -1,0 +1,27 @@
+# Validates the theme and runs its tests on every pull request and on main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read the code and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Validate and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # The plugin commands run without signing in.
+      - run: npm install --global @anthropic-ai/claude-code
+      - run: claude --version
+      - run: claude plugin validate . --strict
+      - run: claude plugin test .
