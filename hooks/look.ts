@@ -69,6 +69,7 @@ const COLORS: ThemeColors = {
   },
 }
 
+const FILL = { backgroundColor: 'surface-1', padding: 0 } as const
 const HEADING = { Heading: { color: 'text-secondary' } } as const
 
 export const LOOK: ThemeSetArgs = {
@@ -77,7 +78,7 @@ export const LOOK: ThemeSetArgs = {
   // backdrop, and a shade of the page in a look with one.
   backdrop: { color: 'surface-1' },
   // Over a backdrop the app drops a heading's color, unless a solid fill is under the words.
-  style: { ...HEADING, AssistantMessage: { backgroundColor: 'surface-1', padding: 0 } },
+  style: { ...HEADING, AssistantMessage: FILL },
 }
 
 const channels = (hex: string): number[] => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16))
@@ -139,6 +140,10 @@ const GROUPS = [
   ...['accent', 'danger', 'success', 'warning', 'pro'].map(role => [`role-${role}-fill`, `role-${role}-fill-hover`, `role-${role}-on`]),
 ]
 
+/** A style's rule, or its list of them, with `fill` under the words wherever it has no fill of its own. */
+const filled = <T extends object>(rule: T | readonly T[], fill: object): T | T[] =>
+  Array.isArray(rule) ? rule.map((one: T) => ({ ...fill, ...one })) : { ...fill, ...(rule as T) }
+
 /**
  * Another mod's theme laid over this one. The app keeps one theme, the last one set, so without this Peacock for
  * Claude's accent or pet would take the whole look away. What the other mod chose wins; what it left alone is Winter.
@@ -189,7 +194,22 @@ export function over(theirs: ThemeSetArgs): ThemeSetArgs {
   }
 
   // Over another mod's scene, a solid fill behind replies would be a box.
-  const ours = theirs.backdrop ? { style: HEADING } : { backdrop: LOOK.backdrop, style: LOOK.style }
+  if (theirs.backdrop) {
+    return { ...theirs, colors, style: { ...HEADING, ...theirs.style } }
+  }
+  const style = { ...LOOK.style, ...theirs.style }
+  const isFilled = MODES.some(mode => given?.[mode]?.['bg-assistant-message'] !== undefined)
+  const fill = { ...FILL, ...(isFilled && { backgroundColor: 'bg-assistant-message' }) }
 
-  return { ...theirs, colors, ...ours, style: { ...ours.style, ...theirs.style } }
+  // The other mod sent no backdrop, so it didn't know its words would need a fill to keep their colors.
+  return {
+    ...theirs,
+    colors,
+    backdrop: LOOK.backdrop,
+    style: {
+      ...style,
+      AssistantMessage: filled(theirs.style?.AssistantMessage ?? {}, fill),
+      ...(style.ToolUse && { ToolUse: { ...fill, ...style.ToolUse } }),
+    },
+  }
 }
