@@ -1,0 +1,6 @@
+{
+  "name": "winteriscoming-claude",
+  "description": "The Winter is Coming theme for the Claude desktop app.",
+  "owner": { "name": "John Papa" },
+  "plugins": [{ "name": "winter-is-coming", "source": "./" }]
+}
