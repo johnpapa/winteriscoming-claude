@@ -122,3 +122,25 @@ test("another mod's colored words keep a fill under them, and its own fill wins"
   const own = over({ colors: { ...theme, inputs: { ...theme.inputs, dark } } }).style
   expect(own?.AssistantMessage).toEqual({ backgroundColor: 'bg-assistant-message', padding: 0 })
 })
+
+/** `a` and `b` mixed, with `share` of `b`. */
+const blend = (a: string, b: string, share: number): string =>
+  `#${[1, 3, 5].map(at => Math.round(parseInt(a.slice(at, at + 2), 16) * (1 - share) + parseInt(b.slice(at, at + 2), 16) * share).toString(16).padStart(2, '0')).join('')}`
+
+test('words can be read on the page and on the sidebar, in both modes', () => {
+  const { light = {}, dark = {} } = (LOOK.colors?.inputs ?? {}) as Record<string, Record<string, string>>
+  const pick = (from: Record<string, string>, name: string): string => from[name] ?? 'missing'
+  // The sidebar's colors are the app's own sum, read from its files: no theme can set them. Words are main, second and muted.
+  const sides = [
+    { on: [pick(light, 'gray-10'), blend(pick(light, 'gray-20'), pick(light, 'gray-10'), 0.5)], words: ['gray-900', 'gray-600', 'gray-400'].map(name => pick(light, name)) },
+    { on: [pick(dark, 'gray-850'), blend(pick(dark, 'gray-850'), '#000000', 0.2)], words: ['gray-50', 'gray-200', 'gray-400'].map(name => pick(dark, name)) },
+  ]
+
+  for (const { on, words } of sides) {
+    for (const word of words) {
+      for (const ground of on) {
+        expect(contrast(word, ground)).toBeGreaterThan(4.49)
+      }
+    }
+  }
+})
