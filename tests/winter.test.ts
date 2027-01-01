@@ -102,3 +102,23 @@ test("another mod's bubble keeps its own words, not Winter's", () => {
   expect(both?.['bg-user-message']).toBe('#3a1d08')
   expect(both?.['text-user-message']).toBe(undefined)
 })
+
+test("the page color stands behind the chat for the sidebar, until another mod brings a backdrop", () => {
+  const { theme } = makeColors({ label: 'Peacock', roles: { accent: '#1f8a4c' } })
+  expect(LOOK.backdrop).toEqual({ color: 'surface-1' })
+  expect(over({ colors: theme }).backdrop).toEqual({ color: 'surface-1' })
+  expect(over({ colors: theme }).style?.AssistantMessage).toEqual({ backgroundColor: 'surface-1', padding: 0 })
+  const cat = over({ colors: theme, backdrop: { scene: 'cat' } })
+  expect(cat.backdrop).toEqual({ scene: 'cat' })
+  expect(cat.style?.AssistantMessage).toBe(undefined)
+})
+
+test("another mod's colored words keep a fill under them, and its own fill wins", () => {
+  const { theme } = makeColors({ label: 'Peacock', roles: { accent: '#1f8a4c' } })
+  const tools = over({ colors: theme, style: { ToolUse: { color: 'text-user-message' }, AssistantMessage: { borderColor: '#1f8a4c' } } }).style
+  expect(tools?.ToolUse).toEqual({ backgroundColor: 'surface-1', padding: 0, color: 'text-user-message' })
+  expect(tools?.AssistantMessage).toEqual({ backgroundColor: 'surface-1', padding: 0, borderColor: '#1f8a4c' })
+  const dark = { ...theme.inputs.dark, 'bg-assistant-message': '#201a15' } as const
+  const own = over({ colors: { ...theme, inputs: { ...theme.inputs, dark } } }).style
+  expect(own?.AssistantMessage).toEqual({ backgroundColor: 'bg-assistant-message', padding: 0 })
+})
