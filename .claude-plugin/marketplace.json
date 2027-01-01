@@ -2,5 +2,5 @@
   "name": "winteriscoming-claude",
   "description": "The Winter is Coming theme for the Claude desktop app.",
   "owner": { "name": "John Papa" },
-  "plugins": [{ "name": "winter-is-coming", "source": "./" }]
+  "plugins": [{ "name": "winter-is-coming", "source": { "source": "github", "repo": "johnpapa/winteriscoming-claude", "ref": "v0.1.0" } }]
 }

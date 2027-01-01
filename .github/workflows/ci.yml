@@ -25,3 +25,5 @@ jobs:
       - run: claude --version
       - run: claude plugin validate . --strict
       - run: claude plugin test .
+      - name: The install points at this version
+        run: test "v$(jq -r .version .claude-plugin/plugin.json)" = "$(jq -r '.plugins[0].source.ref' .claude-plugin/marketplace.json)"

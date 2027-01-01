@@ -6,19 +6,17 @@ The [Winter is Coming theme for VS Code](https://github.com/johnpapa/vscode-wint
 |---|---|
 | ![Dark Blue in the Claude app](images/dark.png) | ![Light in the Claude app](images/light.png) |
 
-These are screenshots of the app, recolored with the theme's colors. They also show Peacock for Claude's cat and status band.
+The windows and sidebars are screenshots of the theme. The chats are older screenshots, recolored to match. The cat and the status band come from [Peacock for Claude](https://github.com/johnpapa/peacock-claude).
 
 ## Install
 
-It needs Claude Code 2.1.324 or later. In a terminal, type:
+You need the Claude desktop app and Claude Code 2.1.333 or later. In a terminal, type:
 
 ```bash
-claude plugin marketplace add johnpapa/winteriscoming-claude
+claude plugin install winter-is-coming --marketplace johnpapa/winteriscoming-claude
 ```
 
-```bash
-claude plugin install winter-is-coming@winteriscoming-claude
-```
+**About the warning:** Claude may warn that a hook could approve or rewrite every tool call, because it couldn't check what the hook does. This theme has no such hook. It only sets colors, and [`hooks/register.ts`](hooks/register.ts) is short enough to read.
 
 New sessions in the Code tab start with the theme, after your first message. To go back to the app's own colors:
 
@@ -51,6 +49,8 @@ claude plugin validate . --strict
 ```bash
 claude plugin test .
 ```
+
+For a release, raise `version` in `.claude-plugin/plugin.json` and `ref` in `.claude-plugin/marketplace.json` together, and give the release that tag. People install the release, not `main`.
 
 ## License
 
