@@ -199,7 +199,7 @@ export function over(theirs: ThemeSetArgs): ThemeSetArgs {
   }
   const style = { ...LOOK.style, ...theirs.style }
   const isFilled = MODES.some(mode => given?.[mode]?.['bg-assistant-message'] !== undefined)
-  const fill = { ...FILL, ...(isFilled && { backgroundColor: 'bg-assistant-message' }) }
+  const fill = isFilled ? ({ ...FILL, backgroundColor: 'bg-assistant-message' } as const) : FILL
 
   // The other mod sent no backdrop, so it didn't know its words would need a fill to keep their colors.
   return {
