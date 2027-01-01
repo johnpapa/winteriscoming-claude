@@ -69,11 +69,15 @@ const COLORS: ThemeColors = {
   },
 }
 
+const HEADING = { Heading: { color: 'text-secondary' } } as const
+
 export const LOOK: ThemeSetArgs = {
   colors: COLORS,
-  // The page's own color, so nothing in the chat changes. On macOS the app leaves its sidebar gray in a look with no backdrop.
+  // The page's own color, so the chat looks the same. On macOS the app's sidebar is gray glass in a look with no
+  // backdrop, and a shade of the page in a look with one.
   backdrop: { color: 'surface-1' },
-  style: { Heading: { color: 'text-secondary' } },
+  // Over a backdrop the app drops a heading's color, unless a solid fill is under the words.
+  style: { ...HEADING, AssistantMessage: { backgroundColor: 'surface-1', padding: 0 } },
 }
 
 const channels = (hex: string): number[] => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16))
@@ -184,5 +188,8 @@ export function over(theirs: ThemeSetArgs): ThemeSetArgs {
     return theirs
   }
 
-  return { ...theirs, colors, backdrop: theirs.backdrop || LOOK.backdrop, style: { ...LOOK.style, ...theirs.style } }
+  // Over another mod's scene, a solid fill behind replies would be a box.
+  const ours = theirs.backdrop ? { style: HEADING } : { backdrop: LOOK.backdrop, style: LOOK.style }
+
+  return { ...theirs, colors, ...ours, style: { ...ours.style, ...theirs.style } }
 }

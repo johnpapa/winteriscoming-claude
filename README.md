@@ -28,9 +28,10 @@ claude plugin disable winter-is-coming@winteriscoming-claude
 
 ## What it colors
 
-The page, panels, menus, text, links, buttons, badges and changed lines. Words are at least 4.5:1 on the page and panels.
+The page, sidebar, panels, menus, text, links, buttons, badges and changed lines. Words are at least 4.5:1 on the page and panels.
 
 - **Code blocks** are close to VS Code, not the same. The app colors code with five colors, and the VS Code theme has dozens.
+- **The sidebar** is a shade darker than the page. The app works it out from the page color, and in split view it keeps its own gray.
 - **Permission prompts** keep the app's look, and the terminal keeps its own colors.
 
 ## With Peacock for Claude
