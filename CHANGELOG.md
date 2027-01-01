@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The plugin has its own folder, `plugin/`, so an install no longer brings the pictures and tests ([#7](https://github.com/johnpapa/winteriscoming-claude/issues/7)).
+- The plugin has an icon and links to its help and privacy notes ([#7](https://github.com/johnpapa/winteriscoming-claude/issues/7)).
+
 ## 0.1.0
 
 The first release.
