@@ -102,3 +102,10 @@ test("another mod's bubble keeps its own words, not Winter's", () => {
   expect(both?.['bg-user-message']).toBe('#3a1d08')
   expect(both?.['text-user-message']).toBe(undefined)
 })
+
+test("the page color stands behind the chat for the sidebar, until another mod brings a backdrop", () => {
+  const { theme } = makeColors({ label: 'Peacock', roles: { accent: '#1f8a4c' } })
+  expect(LOOK.backdrop).toEqual({ color: 'surface-1' })
+  expect(over({ colors: theme }).backdrop).toEqual({ color: 'surface-1' })
+  expect(over({ colors: theme, backdrop: { scene: 'cat' } }).backdrop).toEqual({ scene: 'cat' })
+})

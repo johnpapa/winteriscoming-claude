@@ -71,6 +71,8 @@ const COLORS: ThemeColors = {
 
 export const LOOK: ThemeSetArgs = {
   colors: COLORS,
+  // The page's own color, so nothing in the chat changes. On macOS the app leaves its sidebar gray in a look with no backdrop.
+  backdrop: { color: 'surface-1' },
   style: { Heading: { color: 'text-secondary' } },
 }
 
@@ -182,5 +184,5 @@ export function over(theirs: ThemeSetArgs): ThemeSetArgs {
     return theirs
   }
 
-  return { ...theirs, colors, style: { ...LOOK.style, ...theirs.style } }
+  return { ...theirs, colors, backdrop: theirs.backdrop || LOOK.backdrop, style: { ...LOOK.style, ...theirs.style } }
 }
