@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Two themes for Claude Code in the terminal, Dark Blue and Light, under `/theme` ([#9](https://github.com/johnpapa/winteriscoming-claude/issues/9)).
 - The plugin has its own folder, `plugin/`, so an install no longer brings the pictures and tests ([#7](https://github.com/johnpapa/winteriscoming-claude/issues/7)).
 - The plugin has an icon and links to its help and privacy notes ([#7](https://github.com/johnpapa/winteriscoming-claude/issues/7)).
 
