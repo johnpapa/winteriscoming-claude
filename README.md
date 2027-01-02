@@ -16,7 +16,7 @@ You need the Claude desktop app and Claude Code 2.1.333 or later. In a terminal,
 claude plugin install winter-is-coming --marketplace johnpapa/winteriscoming-claude
 ```
 
-**About the warning:** Claude may warn that a hook could approve or rewrite every tool call, because it couldn't check what the hook does. This theme has no such hook. It only sets colors, and [`hooks/register.ts`](hooks/register.ts) is short enough to read.
+**About the warning:** Claude may warn that a hook could approve or rewrite every tool call, because it couldn't check what the hook does. This theme has no such hook. It only sets colors, and [`plugin/hooks/register.ts`](plugin/hooks/register.ts) is short enough to read.
 
 New sessions in the Code tab start with the theme, after your first message. To go back to the app's own colors:
 
@@ -40,18 +40,28 @@ After you turn either one on or off, start a new session.
 
 ## Change it
 
-The colors are in `hooks/look.ts`. Before you push, run both. Every pull request runs them too.
+The colors are in `plugin/hooks/look.ts`. Only what people install goes in `plugin/`, because Claude's plugin directory checks every file there. Before you push, run both. Every pull request runs them too.
 
 ```bash
-claude plugin validate . --strict
+claude plugin validate ./plugin --strict
 ```
 
 ```bash
-claude plugin test .
+cp -R tests plugin/ && claude plugin test ./plugin
 ```
 
-For a release, raise `version` in `.claude-plugin/plugin.json` and `ref` in `.claude-plugin/marketplace.json` together, and give the release that tag. People install the release, not `main`.
+For a release, raise `version` in `plugin/.claude-plugin/plugin.json` and `ref` in `.claude-plugin/marketplace.json` together, and give the release that tag. People install the release, not `main`.
+
+The first release after 0.1.0 also changes `source` in `marketplace.json`, because the plugin moved to `plugin/`. Until then, leave it as it is:
+
+```json
+{ "source": "git-subdir", "url": "johnpapa/winteriscoming-claude", "path": "plugin", "ref": "vX.Y.Z" }
+```
+
+## Privacy
+
+The theme collects nothing, saves nothing, sends nothing, and reads no files or keys.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the files in [THIRD-PARTY-NOTICES.md](plugin/THIRD-PARTY-NOTICES.md).
