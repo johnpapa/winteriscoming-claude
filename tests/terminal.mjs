@@ -54,7 +54,7 @@ test('words in the terminal can be read on the fills they sit on', () => {
   for (const { colors, code } of THEMES) {
     const pick = names => names.map(name => colors[name] ?? '')
     assert.deepEqual(under(4.5, pick(['text']), pick(FILLS)), [])
-    assert.deepEqual(under(4.5, pick(['inactive']), pick(PANELS)), [])
+    assert.deepEqual(under(4.5, pick(WORDS), pick([...PANELS, 'selectionBg'])), [])
     assert.deepEqual(under(4.5, code, pick(['diffAdded', 'diffAddedWord'])), [])
     // Badges: words in inverseText on a solid color.
     assert.deepEqual(under(4.5, pick(['inverseText']), pick(WORDS.filter(name => name !== 'text' && name !== 'inactive'))), [])
