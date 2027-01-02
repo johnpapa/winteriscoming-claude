@@ -2,7 +2,7 @@
   "name": "winter-is-coming",
   "displayName": "Winter is Coming",
   "version": "0.1.0",
-  "description": "The Winter is Coming theme, Dark Blue and Light, for the Claude desktop app.",
+  "description": "The Winter is Coming theme, Dark Blue and Light, for the Claude desktop app and the terminal.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "John Papa",

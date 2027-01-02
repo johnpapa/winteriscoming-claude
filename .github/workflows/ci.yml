@@ -26,5 +26,6 @@ jobs:
       - run: claude plugin validate . --strict
       - run: claude plugin validate ./plugin --strict
       - run: cp -R tests plugin/ && claude plugin test ./plugin
+      - run: node --test tests/terminal.mjs
       - name: The install points at this version
         run: test "v$(jq -r .version plugin/.claude-plugin/plugin.json)" = "$(jq -r '.plugins[0].source.ref' .claude-plugin/marketplace.json)"
